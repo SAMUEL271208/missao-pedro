@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#08152f"><link rel="apple-touch-icon" href="icon-192.png"><title>Missão Pedro | V2.4</title><style>*{box-sizing:border-box}body{background:#08152f;color:#fff;font:16px system-ui;margin:0}main{max-width:720px;margin:auto;padding:20px}section,article{background:#14294b;padding:18px;border-radius:16px;margin:12px 0}input,button{font:inherit;padding:12px;border-radius:9px;border:0;margin:6px 0}input{width:100%}input[type=checkbox]{width:auto;margin:12px}select{font:inherit;max-width:100%;padding:10px;border-radius:8px}label{display:block}button:disabled{opacity:.5}summary{cursor:pointer;padding:12px;font-weight:bold}button{background:#facc15;color:#08152f;font-weight:bold;cursor:pointer}small{color:#b9d7ff}#status{white-space:pre-wrap}h1{color:#facc15}article h3{margin:0 0 8px}article{border:3px solid white;margin:16px 0;background:#142947}article.special{border:6px double white;box-shadow:0 0 0 2px #facc15}article button{min-height:48px}article h3{font-size:1.25rem}progress{width:100%}.action-error{color:#ffb4b4;font-weight:bold}img[hidden],input[hidden]{display:none!important}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#08152f"><link rel="apple-touch-icon" href="icon-192.png"><title>Missão Pedro | V2.5</title><style>*{box-sizing:border-box}body{background:#08152f;color:#fff;font:16px system-ui;margin:0}main{max-width:720px;margin:auto;padding:20px}section,article{background:#14294b;padding:18px;border-radius:16px;margin:12px 0}input,button{font:inherit;padding:12px;border-radius:9px;border:0;margin:6px 0}input{width:100%}input[type=checkbox]{width:auto;margin:12px}select{font:inherit;max-width:100%;padding:10px;border-radius:8px}label{display:block}button:disabled{opacity:.5}summary{cursor:pointer;padding:12px;font-weight:bold}button{background:#facc15;color:#08152f;font-weight:bold;cursor:pointer}small{color:#b9d7ff}#status{white-space:pre-wrap}h1{color:#facc15}article h3{margin:0 0 8px}article{border:3px solid white;margin:16px 0;background:#142947}article.special{border:6px double white;box-shadow:0 0 0 2px #facc15}article button{min-height:48px}article h3{font-size:1.25rem}progress{width:100%}.action-error{color:#ffb4b4;font-weight:bold}img[hidden],input[hidden]{display:none!important}
 .week-title{margin:18px 0 4px;color:#fff;font-size:1.3rem}
 .week-range{display:block;margin-bottom:12px}
 .week-list{display:grid;gap:9px}
@@ -34,12 +34,26 @@
 .special-missions-label{font-size:1.08rem;font-weight:900;letter-spacing:.015em}
 .special-missions-count{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:34px;height:34px;padding:0 9px;border-radius:20px;background:#14294b;color:#fff;font-size:1rem;font-weight:800}
 .mission-list-title{margin:20px 0 6px;font-size:1.2rem}
-</style></head><body><main><h1>🚀 Missão Pedro</h1><p>Versão 2.4 — calendário semanal</p><section id="login"><div id="choices"><button id="childEntry" disabled style="display:block;width:100%;padding:24px">🚀 Entrar como Pedro</button><button id="parentEntry" disabled style="width:100%">🔒 Área dos responsáveis</button></div><form id="form" hidden><h2 id="loginTitle"></h2><p id="loginHint"></p><label>E-mail<input id="email" type="email" required autocomplete="username"></label><label>Senha<input id="password" type="password" required autocomplete="current-password"></label><button id="enter" disabled>Entrar</button> <button type="button" id="back">Voltar</button></form></section><p id="status" role="status">Carregando conexão segura…</p><section id="panel" hidden><h2 id="profile"></h2><button id="refresh">Atualizar painel</button> <button id="logout">Sair</button> <button id="forget" hidden>Desvincular Pedro deste aparelho</button><div id="tasks"></div></section></main><script type="module">
+
+.attention-button{display:flex;flex-direction:column;gap:7px;text-align:center;align-items:center;justify-content:center;width:100%;min-height:90px;margin:10px 0 18px;padding:18px 13px;border:2px solid #ffb2b2;border-radius:14px;background:#d71934;color:#fff;box-shadow:0 0 0 3px #e52b42;font-weight:900}
+.attention-button.urgent{animation:attentionPulse 2.2s ease-in-out infinite}
+.attention-button.quiet{background:#193a48;border-color:#699bab;box-shadow:none;color:#e7f5ff}
+.attention-button.clear{background:#154b39;border-color:#73d7a2;box-shadow:none;color:#e4fff0}
+.attention-button:focus-visible,.attention-entry:focus-visible{outline:3px solid #facc15;outline-offset:4px}
+.attention-main{font-size:1.04rem;font-weight:900}
+.attention-timer{font-size:1.08rem;font-variant-numeric:tabular-nums;font-weight:900}
+.attention-detail{font-size:.85rem;font-weight:600}
+.attention-entry{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;padding:14px;background:#263c5d;color:white;border:1px solid #8eb1d8;border-radius:12px}
+.attention-entry.overdue{border-color:#ff8791;background:#74293d}
+.attention-entry .attention-detail{color:#f2f5ff}
+@keyframes attentionPulse{0%,100%{box-shadow:0 0 0 3px #e52b42,0 0 8px #fa34494a;background:#d71934}50%{box-shadow:0 0 0 5px #f05b70,0 0 18px #fa344980;background:#ba1931}}
+@media(prefers-reduced-motion:reduce){.attention-button.urgent{animation:none}}
+</style></head><body><main><h1>🚀 Missão Pedro</h1><p>Versão 2.5 — calendário semanal</p><section id="login"><div id="choices"><button id="childEntry" disabled style="display:block;width:100%;padding:24px">🚀 Entrar como Pedro</button><button id="parentEntry" disabled style="width:100%">🔒 Área dos responsáveis</button></div><form id="form" hidden><h2 id="loginTitle"></h2><p id="loginHint"></p><label>E-mail<input id="email" type="email" required autocomplete="username"></label><label>Senha<input id="password" type="password" required autocomplete="current-password"></label><button id="enter" disabled>Entrar</button> <button type="button" id="back">Voltar</button></form></section><p id="status" role="status">Carregando conexão segura…</p><section id="panel" hidden><h2 id="profile"></h2><button id="refresh">Atualizar painel</button> <button id="logout">Sair</button> <button id="forget" hidden>Desvincular Pedro deste aparelho</button><div id="tasks"></div></section></main><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const childDb=createClient('https://fdlqkejsdljwqpftzjmx.supabase.co','sb_publishable_8B-hT_6FrbtjuVEmRhpkFg_4S0GYyMm',{auth:{storageKey:'missao-pedro-child-v07',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const parentDb=createClient('https://fdlqkejsdljwqpftzjmx.supabase.co','sb_publishable_8B-hT_6FrbtjuVEmRhpkFg_4S0GYyMm',{auth:{storageKey:'missao-pedro-parent-v07',persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
 let db=parentDb;let mode=null;let busy=false;
-const $=id=>document.getElementById(id);const status=t=>$('status').textContent=t;let user=null;let generation=0;let loading=0;let actions=0;let photoDraft=false;let cameraOpen=false;let autoSignature="";let selectedDay=null;let selectedSpecial=false;
+const $=id=>document.getElementById(id);const status=t=>$('status').textContent=t;let user=null;let generation=0;let loading=0;let actions=0;let photoDraft=false;let cameraOpen=false;let autoSignature="";let selectedDay=null;let selectedSpecial=false;let selectedAttention=false;let attentionTick=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const query=async q=>{const {data,error}=await q;if(error)throw error;return data};
 const rpc=(name,args={})=>query(db.rpc(name,args));
@@ -63,16 +77,82 @@ function dateOffset(date,offset){const d=new Date(date+'T12:00:00Z');d.setUTCDat
 function weekDates(today=calendarDate()){const d=new Date(today+'T12:00:00Z');const monday=dateOffset(today,-((d.getUTCDay()+6)%7));return Array.from({length:7},(_,i)=>dateOffset(monday,i))}
 function dayInfo(day){const d=new Date(day+'T12:00:00Z');const i=d.getUTCDay();return {pt:DAY_PT[i],en:DAY_EN[i],date:day.slice(8,10)+'/'+day.slice(5,7)}}
 function missionDay(c){return c.step_id?(c.due_at?localDate(c.due_at).slice(0,10):c.scheduled_date):c.scheduled_date||localDate(c.due_at).slice(0,10)}
+
+function attentionState(entries,missions,today=calendarDate(),now=Date.now()){
+  const pending=entries.filter(({c,t,day})=>day===today&&!c.completed_at&&c.status!=='excused'&&(!c.step_id||missions.find(m=>m.id===t.mission_id)?.status==='pending')).map(x=>{
+    const {c,t}=x;
+    const start=t.start_time?+new Date(c.scheduled_date+'T'+t.start_time+'-03:00'):t.available_from?+new Date(t.available_from):null;
+    const due=+new Date(c.due_at);
+    return {...x,start,due};
+  }).filter(x=>Number.isFinite(x.due)).sort((a,b)=>a.due-b.due);
+  return {pending,overdue:pending.filter(x=>x.due<=now),active:pending.filter(x=>x.due>now&&(!x.start||x.start<=now)),later:pending.filter(x=>x.due>now&&x.start>now).sort((a,b)=>a.start-b.start),now};
+}
+function remainingTime(due,now=Date.now()){
+  const seconds=Math.max(0,Math.ceil((due-now)/1000));
+  return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function lateMessage(n){return n===1?'VOCÊ TEM 1 MISSÃO ATRASADA':'VOCÊ TEM '+n+' MISSÕES ATRASADAS'}
+function timeMessage(due,now){return 'VOCÊ TEM '+remainingTime(due,now)+' MINUTOS PARA CONCLUIR A MISSÃO'}
+function attentionBanner(view,entries,missions,onOpen){
+  const b=el('button');b.type='button';b.className='attention-button';b.onclick=onOpen;view.append(b);
+  const main=el('span');main.className='attention-main';
+  const timer=el('span');timer.className='attention-timer';
+  const detail=el('span');detail.className='attention-detail';b.append(main,timer,detail);
+  const update=()=>{
+    const state=attentionState(entries,missions),{overdue,active,later,pending,now}=state;
+    const next=active[0];
+    b.className='attention-button '+(overdue.length||next?'urgent':pending.length?'quiet':'clear');
+    main.textContent=overdue.length?'⚠ '+lateMessage(overdue.length):next?'⏱ MISSÃO COM PRAZO ABERTO':later.length?'PRÓXIMA MISSÃO PROGRAMADA':entries.some(x=>x.day===calendarDate())?'✅ NENHUMA MISSÃO PENDENTE HOJE':'NENHUMA MISSÃO REGISTRADA HOJE';
+    timer.textContent=next?timeMessage(next.due,now):later.length?'Disponível às '+localDate(later[0].start).slice(11,16):'';
+    timer.hidden=!timer.textContent;
+    detail.textContent=next?next.t.name+' • '+active.length+' em prazo • Toque para ver':pending.length?'Toque para ver as missões de hoje':'Toque para ver as missões do dia';
+  };
+  attentionTick=update;update();
+}
+function attentionPage(view,entries,missions,onOpen){
+  const overview=el('p');overview.className='selected-date';view.append(overview);
+  const sections=[{special:true,title:'🚀 SPECIAL MISSIONS'},{special:false,title:'Missões da rotina'}];
+  const rows=[];
+  const data=attentionState(entries,missions);
+  for(const group of sections){
+    const matches=data.pending.filter(x=>Boolean(x.c.step_id)===group.special);
+    if(!matches.length)continue;
+    const title=el('h3',group.title);title.className='mission-list-title';view.append(title);
+    for(const x of matches){
+      const b=el('button');b.type='button';b.className='attention-entry';
+      const name=el('strong',x.t.name),state=el('span');state.className='attention-detail';b.append(name,state);view.append(b);
+      b.onclick=()=>onOpen(x);rows.push({x,b,state});
+    }
+  }
+  if(!data.pending.length){const empty=el('p','Nenhuma missão pendente hoje.');empty.className='day-empty';view.append(empty)}
+  const update=()=>{
+    const {overdue,active,later,now}=attentionState(entries,missions);
+    overview.textContent=overdue.length+' atrasada(s) • '+active.length+' em prazo • '+later.length+' aguardando horário';
+    for(const {x,b,state} of rows){
+      const expired=x.due<=now;
+      b.className='attention-entry'+(expired?' overdue':'');
+      state.textContent=expired?'⚠ MISSÃO ATRASADA':x.start&&x.start>now?'Aguardando horário — '+localDate(x.start).slice(11,16):'⏱ '+remainingTime(x.due,now)+' minutos restantes';
+    }
+  };
+  attentionTick=update;update();
+}
+
 function childCalendar(root,data){
   const {tasks,steps,completions,evals,photos,missions}=data;
   const dates=weekDates(),today=calendarDate();
-  if(selectedDay&&!dates.includes(selectedDay)){selectedDay=null;selectedSpecial=false}
+  if(selectedDay&&!dates.includes(selectedDay)){selectedDay=null;selectedSpecial=false;selectedAttention=false}
+  if(selectedAttention&&selectedDay!==today){selectedDay=null;selectedSpecial=false;selectedAttention=false}
   const entries=completions.map(c=>({c,t:tasks.find(x=>x.id===c.task_id)||steps.find(x=>x.id===c.step_id),day:missionDay(c)})).filter(({c,t,day})=>t&&dates.includes(day)&&!(c.step_id&&missions.find(m=>m.id===t.mission_id)?.status==='cancelled'));
   const view=el('div');root.append(view);
   const show=()=>{
-    view.replaceChildren();
+    attentionTick=null;view.replaceChildren();
     const history=root.querySelector('details');if(history)history.hidden=!!selectedDay;
-    if(selectedDay){
+    if(selectedAttention){
+      const back=el('button','← Voltar ao calendário');back.className='day-back';back.onclick=()=>navigate(null);view.append(back);
+      const title=el('h2','⚠ Missões que precisam de atenção');title.className='week-title';view.append(title);
+      const date=dayInfo(today);view.append(el('p',date.pt+' / '+date.en+' — '+date.date));
+      attentionPage(view,entries,missions,({c})=>navigate(today,Boolean(c.step_id),false,c.id));
+    }else if(selectedDay){
       const back=el('button',selectedSpecial?'← Voltar às missões do dia':'← Voltar ao calendário');back.className='day-back';back.onclick=()=>navigate(selectedSpecial?selectedDay:null);view.append(back);
       const info=dayInfo(selectedDay);
       const header=el('h2',info.pt+' / '+info.en+' — '+info.date);header.className='week-title';view.append(header);
@@ -100,6 +180,7 @@ function childCalendar(root,data){
       }
       for(const {c,t,day} of list)renderMissionCard(view,c,t,evals,photos,missions,false,day);
     }else{
+      attentionBanner(view,entries,missions,()=>navigate(calendarDate(),false,true));
       const title=el('h2','📅 Minha semana');title.className='week-title';view.append(title);
       const range=el('small',dayInfo(dates[0]).date+' a '+dayInfo(dates[6]).date+' • Selecione um dia');range.className='week-range';view.append(range);
       const week=el('div');week.className='week-list';view.append(week);
@@ -128,15 +209,15 @@ function childCalendar(root,data){
       }
     }
   };
-  function navigate(date,special=false){
+  function navigate(date,special=false,attention=false,focusId=null){
     if(actions||cameraOpen){status('Aguarde a ação atual terminar.');return}
     if(photoDraft&&!confirm('Descartar foto ainda não enviada?'))return;
-    photoDraft=false;cameraOpen=false;selectedDay=date;selectedSpecial=Boolean(date&&special);show();view.scrollIntoView({block:'start',behavior:'auto'});
+    photoDraft=false;cameraOpen=false;selectedDay=date;selectedSpecial=Boolean(date&&special);selectedAttention=Boolean(date&&attention);show();const target=focusId?document.getElementById('mission-'+focusId):null;(target||view).scrollIntoView({block:'start',behavior:'auto'});
   }
   show();
 }
 
-function renderMissionCard(root,c,t,evals,photos,missions,parent,day){const a=el('article');root.append(a);if(c.step_id){a.className='special';a.append(el('small','🚀 '+(missions.find(m=>m.id===t.mission_id)?.name||'Missão especial')));}const ev=evals.find(x=>x.completion_id===c.id);a.append(el('h3',t.name),el('p',t.description||''));
+function renderMissionCard(root,c,t,evals,photos,missions,parent,day){const a=el('article');a.id='mission-'+c.id;root.append(a);if(c.step_id){a.className='special';a.append(el('small','🚀 '+(missions.find(m=>m.id===t.mission_id)?.name||'Missão especial')));}const ev=evals.find(x=>x.completion_id===c.id);a.append(el('h3',t.name),el('p',t.description||''));
 if(!parent&&t.start_time&&t.end_time)a.append(el('p','Horário: das '+String(t.start_time).slice(0,5)+' às '+String(t.end_time).slice(0,5)));
 a.append(el('p','Prazo: '+new Date(c.due_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' | '+t.coins+' moedas'));
 if(parent){a.append(el('p',({pending:'Pendente',early:'Antecipada',on_time:'No prazo',late:'Atrasada',excused:'Justificada'})[c.status]||c.status))}
@@ -154,7 +235,7 @@ else{badge.textContent='🚀 MISSÃO DISPONÍVEL';badge.classList.add('available
 if(!badge.parentNode)a.append(badge);
 }const pp=photos.filter(x=>x.completion_id===c.id);if(ev)a.append(el('p','Avaliação: '+ev.rating+'/5 — '+(ev.approved?'Aprovada':'Não aprovada')+' '+(ev.comments||'')));for(const ph of pp){button(a,'Ver foto '+ph.photo_number,async()=>{const data=await query(db.storage.from('mission-photos').createSignedUrl(ph.photo_path,60));const im=el('img');im.src=data.signedUrl;im.alt='Foto da missão';im.style.maxWidth='100%';a.append(im)})}if(!parent&&c.status==='pending'&&!c.completed_at){const start=t.start_time?new Date(c.scheduled_date+'T'+t.start_time+'-03:00'):t.available_from?new Date(t.available_from):null;const future=day>calendarDate();const locked=future||!!(start&&Date.now()<start.getTime());const closed=!!(c.step_id&&missions.find(m=>m.id===t.mission_id)?.status!=='pending');const blocked=locked||closed;const state=el('p',closed?'Missão encerrada':future?'Esta missão pertence a um dia futuro.':locked?'Disponível a partir de '+localDate(start).replace('T',' '):Date.now()>+new Date(c.due_at)?'Prazo vencido — ainda pode concluir':'Disponível para iniciar');a.append(state);const begin=button(a,'🚀 Iniciar missão',()=>{state.textContent='Missão em andamento neste painel';});begin.disabled=blocked;if(t.photo_required && pp.length===0){ {const i=1;const area=el('section');a.append(area);area.append(el('strong','Foto da missão'));let selected=null;let previewUrl=null;const preview=el('img');preview.hidden=true;preview.style.maxWidth='100%';preview.alt='Prévia da fotografia';const info=el('p','Tire uma foto da missão.');for(const camera of [true]){const f=el('input');f.type='file';f.accept='image/*';if(camera)f.setAttribute('capture','environment');f.hidden=true;area.append(f);const pick=el('button','📷 Tirar foto');pick.type='button';pick.disabled=blocked;pick.onclick=()=>{cameraOpen=true;f.value='';f.click()};f.addEventListener('cancel',()=>{cameraOpen=false});area.append(pick);f.onchange=()=>{cameraOpen=false;if(!f.files?.[0])return;photoDraft=true;selected=f.files[0];if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(selected);preview.src=previewUrl;preview.onload=()=>URL.revokeObjectURL(previewUrl);preview.hidden=false;info.textContent='Foto selecionada. Clique em Enviar foto.'}}area.append(preview,info);const uploadButton=button(area,'Enviar foto',async()=>{if(!selected)throw Error('Selecione uma imagem');const path=user.id+'/'+c.id+'/'+i+'.jpg';const blob=await jpeg(selected);const up=await db.storage.from('mission-photos').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(up.error){const existing=await db.storage.from('mission-photos').download(path);if(existing.error)throw up.error}await rpc('register_mission_photo',{p_completion_id:c.id,p_photo_number:i});await load();status('Foto enviada com sucesso.')});uploadButton.disabled=blocked;button(area,'Descartar foto',()=>{photoDraft=false;cameraOpen=false;return load()})}}const finish=button(a,'Concluir missão',async()=>{if(!confirm('Concluir esta missão?'))return;await rpc('submit_completion',{p_completion_id:c.id});await load();status('Missão concluída! Aguardando avaliação.')});finish.disabled=blocked||(t.photo_required&&pp.length===0)}if(parent&&c.completed_at&&!ev&&['early','on_time','late'].includes(c.status)){const rating=field(a,'Estrelas (1 a 5)','number',5);rating.min=1;rating.max=5;const approved=field(a,'Aprovar','checkbox',true),comment=field(a,'Comentário','text',''),excused=field(a,'Justificar atraso','checkbox',false);excused.disabled=c.status!=='late';button(a,'Registrar avaliação',async()=>{if(!confirm('Esta avaliação pode movimentar moedas reais no banco de teste. Continuar?'))return;await rpc('evaluate_mission',{p_completion_id:c.id,p_rating:+rating.value,p_approved:approved.checked,p_comments:comment.value,p_excused:excused.checked});await load()})}}
 async function load(auto=false){const g=++generation;loading++;try{status('Consultando servidor…');const p=await query(db.from('profiles').select('*').eq('id',user.id).single());if(p.role!==mode)throw Error('Perfil incompatível com este acesso');const parent=p.role==='parent';const [routines,tasks,steps,completions,evals,photos,coins,ranks,missions]=await Promise.all([query(db.from('routines').select('*')),query(db.from('tasks').select('*').order('start_time')),query(db.from('mission_steps').select('*')),query(db.from('task_completions').select('*').order('due_at')),query(db.from('evaluations').select('*')),query(db.from('task_photos').select('*')),query(db.from('coin_transactions').select('amount')),query(db.from('ranks').select('*')),query(db.from('special_missions').select('*').order('deadline'))]);if(g!==generation)return;const signature=JSON.stringify([routines,tasks,steps,completions,evals,photos,coins,ranks,missions,calendarDate(),completions.map(c=>{const t=tasks.find(x=>x.id===c.task_id)||steps.find(x=>x.id===c.step_id);const start=t?.start_time?new Date(c.scheduled_date+'T'+t.start_time+'-03:00'):t?.available_from?new Date(t.available_from):null;return [!start||Date.now()>=+start,Date.now()>+new Date(c.due_at)]})]);if(auto&&(actions||photoDraft||cameraOpen||signature===autoSignature)){status(parent?'Conectado • '+completions.length+' missões registradas':'Conectado');return}autoSignature=signature;photoDraft=false;const wasOpen=$('tasks').querySelector('details')?.open;const root=$('tasks');root.replaceChildren();$('profile').textContent=parent?'🛰 Central de comando — '+p.name:'👨‍🚀 Astronauta '+p.name;$('login').hidden=true;$('panel').hidden=false;$('forget').hidden=parent;root.append(el('h3','🪙 Saldo: '+coins.reduce((s,x)=>s+x.amount,0)));if(!parent)root.append(el('p','Patente: '+(ranks.find(x=>x.id===p.current_rank_id)?.name||'Recruta espacial')));if(!parent){childCalendar(root,{tasks,steps,completions,evals,photos,missions});await extras(root,false);if(g!==generation)return;const history=root.querySelector('details');if(history){history.open=Boolean(wasOpen);history.hidden=!!selectedDay}status('Conectado');return}root.append(el('p','Modo administrativo: cadastro e edição liberados.'));await extras(root,parent);if(wasOpen&&root.querySelector('details'))root.querySelector('details').open=true;if(g!==generation)return;if(parent){await calendarPanel(root,routines);if(g!==generation)return;button(root,'Gerar missões de hoje',async()=>{if(!confirm('Gerar missões da rotina ativa para hoje?'))return;await rpc('generate_daily_missions');await load()});const admin=el('details');admin.append(el('summary','Gerenciar atividades'));root.append(admin);button(admin,'Nova atividade',()=>edit(admin,{},routines));for(const t of tasks){const a=el('article');a.append(el('strong',t.name),el('p',t.start_time+' – '+t.end_time+' | '+t.coins+' moedas'));button(a,'Editar',()=>edit(a,t,routines));admin.append(a)}}showSpecial(root,missions,steps,completions,evals,parent);root.append(el('h2',parent?'Missões registradas':'Minhas missões'));if(!completions.length)root.append(el('p','Nenhuma missão registrada.'));for(const c of completions){const t=tasks.find(x=>x.id===c.task_id)||steps.find(x=>x.id===c.step_id);if(!t)continue;renderMissionCard(root,c,t,evals,photos,missions,true,missionDay(c))}status('Conectado • '+completions.length+' missões registradas')}catch(e){if(g===generation)status('Erro: '+e.message)}finally{loading--}}
-function home(){++generation;selectedDay=null;selectedSpecial=false;photoDraft=false;cameraOpen=false;autoSignature="";user=null;mode=null;$('panel').hidden=true;$('tasks').replaceChildren();$('profile').textContent='';$('login').hidden=false;$('choices').hidden=false;$('form').hidden=true;$('email').value='';$('password').value='';}
+function home(){++generation;selectedDay=null;selectedSpecial=false;selectedAttention=false;attentionTick=null;photoDraft=false;cameraOpen=false;autoSignature="";user=null;mode=null;$('panel').hidden=true;$('tasks').replaceChildren();$('profile').textContent='';$('login').hidden=false;$('choices').hidden=false;$('form').hidden=true;$('email').value='';$('password').value='';}
 function formFor(role){mode=role;db=role==='child'?childDb:parentDb;$('choices').hidden=true;$('form').hidden=false;$('loginTitle').textContent=role==='child'?'Vincular Pedro':'Área dos responsáveis';$('loginHint').textContent=role==='child'?'Um responsável deve autenticar a conta do Pedro neste aparelho.':'Entre com sua conta de responsável.';status('');}
 async function validate(client,u,role){const p=await query(client.from('profiles').select('role').eq('id',u.id).single());if(p.role!==role){await client.auth.signOut({scope:'local'});throw Error('Use a conta correspondente ao acesso escolhido.');}}
 async function run(fn){if(busy)return;busy=true;for(const id of ['childEntry','parentEntry','enter','back','logout','forget'])$(id).disabled=true;try{await fn()}catch(e){status('Erro: '+e.message)}finally{busy=false;for(const id of ['childEntry','parentEntry','enter','back','logout','forget'])$(id).disabled=false;}}
@@ -162,7 +243,7 @@ $('childEntry').onclick=()=>run(async()=>{mode='child';db=childDb;status('Verifi
 $('parentEntry').onclick=()=>run(async()=>{await parentDb.auth.signOut({scope:'local'});formFor('parent')});
 $('back').onclick=()=>{home();status('')};
 $('form').onsubmit=e=>{e.preventDefault();run(async()=>{const role=mode;const client=db;try{const data=await query(client.auth.signInWithPassword({email:$('email').value,password:$('password').value}));await validate(client,data.user,role);user=data.user;$('password').value='';await load()}catch(e){await client.auth.signOut({scope:'local'});user=null;$('password').value='';throw e}})};
-$('refresh').onclick=()=>{if(user&&(!photoDraft||confirm('Descartar foto ainda não enviada?')))load()};const autoRefresh=()=>{if(user&&mode==='child'&&!document.hidden&&!busy&&!loading&&!actions&&!photoDraft&&!cameraOpen)load(true)};setInterval(autoRefresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRefresh()});
+$('refresh').onclick=()=>{if(user&&(!photoDraft||confirm('Descartar foto ainda não enviada?')))load()};const autoRefresh=()=>{if(user&&mode==='child'&&!document.hidden&&!busy&&!loading&&!actions&&!photoDraft&&!cameraOpen)load(true)};setInterval(autoRefresh,30000);setInterval(()=>{if(user&&mode==='child'&&!document.hidden&&attentionTick)attentionTick()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRefresh()});
 $('logout').onclick=()=>run(async()=>{const role=mode;home();if(role==='parent')await parentDb.auth.signOut({scope:'local'});status(role==='child'?'Acesso rápido do Pedro mantido neste aparelho.':'Sessão administrativa encerrada.');});
 $('forget').onclick=()=>run(async()=>{if(!confirm('Remover o acesso rápido do Pedro deste aparelho?'))return;home();await query(childDb.auth.signOut({scope:'local'}));status('Aparelho desvinculado. Será necessário entrar novamente.');});
 // Parent access is never restored after a reload. Lock it when leaving the page.
